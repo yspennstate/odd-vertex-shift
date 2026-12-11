@@ -1,6 +1,10 @@
 # Strongly irreducible shifts of finite type that are not factors of contractible subshifts
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25103581.svg)](https://doi.org/10.5281/zenodo.25103581)
+
 Yitzchak Shmalo, December 2026.
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25103581
 
 ## Abstract
 
