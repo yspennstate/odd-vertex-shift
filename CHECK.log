@@ -1,0 +1,29 @@
+parity d=2 N=2: (NZ)^d-periodic point exists = True
+parity d=2 N=3: (NZ)^d-periodic point exists = False
+parity d=2 N=4: (NZ)^d-periodic point exists = True
+parity d=2 N=5: (NZ)^d-periodic point exists = False
+parity d=2 N=6: (NZ)^d-periodic point exists = True
+parity d=2 N=7: (NZ)^d-periodic point exists = False
+parity d=3 N=2: (NZ)^d-periodic point exists = True
+parity d=3 N=3: (NZ)^d-periodic point exists = False
+parity d=3 N=4: (NZ)^d-periodic point exists = True
+parity d=3 N=5: (NZ)^d-periodic point exists = False
+colouring N=10 L=5 m=2: proper, periodic, same-colour separation 6 >= 6
+colouring N=11 L=5 m=2: proper, periodic, same-colour separation 6 >= 6
+colouring N=14 L=5 m=2: proper, periodic, same-colour separation 6 >= 6
+colouring N=15 L=7 m=2: proper, periodic, same-colour separation 8 >= 8
+colouring N=17 L=5 m=3: proper, periodic, same-colour separation 11 >= 6
+colouring N=21 L=6 m=3: proper, periodic, same-colour separation 13 >= 7
+colouring N=23 L=11 m=2: proper, periodic, same-colour separation 12 >= 12
+SI trial 0: |A|=276 |B|=84 finite free components=2, all even, glued degrees odd
+SI trial 1: |A|=162 |B|=0 finite free components=2, all even, glued degrees odd
+SI trial 2: |A|=121 |B|=81 finite free components=0, all even, glued degrees odd
+SI trial 3: |A|=146 |B|=102 finite free components=2, all even, glued degrees odd
+SI trial 4: |A|=115 |B|=211 finite free components=0, all even, glued degrees odd
+SI trial 50: |A|=115 |B|=98 finite free components=0, all even, glued degrees odd
+SI trial 100: |A|=283 |B|=149 finite free components=1, all even, glued degrees odd
+SI trial 150: |A|=97 |B|=83 finite free components=2, all even, glued degrees odd
+SI trial 200: |A|=108 |B|=136 finite free components=0, all even, glued degrees odd
+SI trial 250: |A|=191 |B|=81 finite free components=0, all even, glued degrees odd
+SI: 300 trials passed
+ALL CHECKS PASSED

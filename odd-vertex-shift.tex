@@ -1,0 +1,465 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Od}{\mathcal O_d}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title{Strongly irreducible shifts of finite type that are not factors of contractible subshifts}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Poirier and Salo call a subshift contractible if its two projections $X\times X\to X$ are homotopic through a block
+map, and they asked which groups carry a strongly irreducible shift of finite type that is not a factor of a
+contractible shift of finite type. We answer this for $\Z^d$, $d\ge 2$. Every nonempty contractible $\Z^d$-subshift has
+a point fixed by $(N\Z)^d$ for every sufficiently large $N$; for shifts of finite type this also follows from a
+result of Meyerovitch. The odd vertex shift, whose points are the spanning
+subgraphs of the lattice in which every vertex has odd degree, has no such point when $N$ is odd, because a finite
+graph cannot have an odd number of vertices of odd degree. We show that the odd vertex shift is strongly irreducible
+for $d\ge 2$, so it is not a factor of any contractible subshift.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $G$ be a finitely generated group and $X\subseteq\Sigma^G$ a subshift. Poirier and Salo \cite{PS} call $X$
+contractible if there is a block map $h\colon I\times X\times X\to X$, where $I=\{0,1\}^G$ is the binary full shift,
+with $h(\bar 0,x,y)=x$ and $h(\bar 1,x,y)=y$ for all $x,y\in X$; here $\bar\imath$ is the constant configuration. In
+words, the two projections of $X\times X$ onto $X$ are homotopic, the full shift $I$ playing the role of the unit
+interval. A contractible subshift is strongly irreducible, and on $\Z$ a shift of finite type (SFT) is contractible if
+and only if it is mixing \cite[Theorem~5.18]{PS}. On $\Z^d$ the contractible SFTs are exactly the subshifts with the
+map extension property \cite[Theorem~1.8]{PS}, the condition on the target subshift in Meyerovitch's embedding theorem
+\cite{Me}. On $\Z^d$, $d\ge 2$, Poirier and Salo prove the chain
+\[
+\text{contractible SFTs}\subsetneq\text{FEP SFTs}\subsetneq\text{SFT factors of contractible SFTs}\subseteq\text{SI
+SFTs},
+\]
+where FEP is the finite extension property of Brice\~no, McGoff and Pavlov \cite{BMP} and SI means strongly
+irreducible \cite[Theorem~8.9]{PS}. They suspect that the last inclusion is strict as well, and they ask
+\cite[Question~8.18]{PS}: which finitely generated infinite groups admit a strongly irreducible SFT which is not a
+factor of a contractible SFT? They note that they do not know the answer even for $\Z^d$, $d\ge 2$. On $\Z$ there is
+no such SFT \cite[Proposition~8.17]{PS}.
+
+The two strict inclusions come from factors of full shifts: a full shift on $\Z^d$ factors onto an FEP SFT that is not
+contractible \cite[Theorem~8.15]{PS}, and onto an SFT without the finite extension property \cite[Theorem~8.16]{PS}. A
+full shift is contractible, so these examples lie in the third class and say nothing about the last inclusion. What is
+needed is a property of all factors of contractible subshifts that some strongly irreducible SFT lacks. Dense
+periodic points will not do on $\Z^2$: contractible subshifts have them \cite[Theorem~6.15]{PS}, but so does every
+strongly irreducible SFT on $\Z^2$, by the work of Lightwood \cite{Li1,Li2} (see the discussion in \cite{Ho}). We use
+the periods themselves.
+
+We answer the question for $\Z^d$, $d\ge 2$. Let $e_1,\dots,e_d$ be the standard basis of $\Z^d$ and let $\Sigma_d$ be
+the set of subsets of $\{\pm e_1,\dots,\pm e_d\}$ of odd cardinality. The \emph{odd vertex shift} is
+\[
+\Od=\bigl\{x\in\Sigma_d^{\Z^d}:\ u\in x_a\iff -u\in x_{a+u}\ \text{for all }a\in\Z^d,\ u\in\{\pm e_1,\dots,\pm
+e_d\}\bigr\}.
+\]
+It is a nearest-neighbour SFT. A point $x$ is the same thing as the set of lattice edges $\{a,a+u\}$ with $u\in x_a$,
+and the condition says that this edge set is well defined and that every vertex has odd degree in it. For $d=2$ the
+alphabet has eight symbols, the four configurations of degree one and the four of degree three. The shift is nonempty:
+the perfect matching $\{\{a,a+e_1\}:a_1\ \text{even}\}$ is a point. For $d=2$ the points of $\Od$ are the
+configurations of the odd eight-vertex model of Wu and Kunz \cite{WK}, in which an odd number of lines meets at every
+vertex. Martins observes that the partition function of that model on an $N\times N$ periodic lattice vanishes when
+$N$ is odd \cite[footnote~1]{Ma}; this is the parity obstruction used below.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge 2$. The odd vertex shift $\Od$ is a strongly irreducible SFT on $\Z^d$, and it is not a factor of any
+contractible $\Z^d$-subshift. In particular the inclusion of the SFT factors of contractible SFTs in the strongly
+irreducible SFTs is strict on $\Z^d$.
+\end{theorem}
+
+The proof has two halves. The first is a statement about all contractible subshifts.
+
+\begin{theorem}\label{thm:periods}
+Let $d\ge1$ and let $X$ be a nonempty contractible $\Z^d$-subshift. There is $N_0$ such that for every $N\ge N_0$ the
+subshift $X$ has a point fixed by every element of $(N\Z)^d$.
+\end{theorem}
+
+Poirier and Salo show that contractible subshifts on a large class of groups, $\Z^d$ among them, have dense periodic
+points \cite[Theorem~6.15]{PS}. Theorem~\ref{thm:periods} says which periods occur, and its proof follows theirs. The
+lattice is cut into boxes coloured so that boxes of one colour are far apart. A pattern is placed on every box of one
+colour, and the colour classes are glued one after the other with the homotopy. For $d=1$ it says that a mixing SFT on
+$\Z$ has points of period $N$ for every large $N$, which also follows from the fact that some power of a primitive
+transition matrix has all entries positive \cite{LM}.
+
+For shifts of finite type, which is the case of Question~8.18, Theorem~\ref{thm:periods} also follows from known
+results. On $\Z^d$ a contractible SFT is strongly contractible \cite[Theorem~1.13]{PS}. Meyerovitch proves that for
+a strongly contractible subshift $Y$ on a countable abelian group $\Gamma$ there is a finite set $F\subseteq
+\Gamma\setminus\{0\}$ such that every subgroup $\Gamma_0$ with $\Gamma_0\cap F=\emptyset$ fixes a point of $Y$
+\cite[Proposition~4.8]{Me}; one takes $\Gamma_0=(N\Z)^d$ with $N$ large. The proof below uses neither finite type nor
+strong contractibility, and this is why Theorem~\ref{thm:main} is stated for factors of arbitrary contractible
+subshifts.
+
+The second half is about $\Od$. A point of $\Od$ fixed by a subgroup $\Lambda$ of finite odd index would give an
+odd-degree graph on the $[\Z^d:\Lambda]$ vertices of the torus $\Z^d/\Lambda$, which is impossible
+(Lemma~\ref{lem:parity}), and a factor map carries periodic points to periodic points with the same periods. It remains
+to show that $\Od$ is strongly irreducible (Proposition~\ref{prop:si}). After the patterns on two far apart sets are
+fixed, the rest of the configuration is a $T$-join problem on the complement, and what has to be checked is that every
+finite region left free contains an even number of vertices of $T$. This uses that $\Z^d$ has one end for $d\ge 2$ and
+a lemma of Tim\'ar \cite{Ti} on the connectedness of boundaries. For $d=1$ the same shift is the set of the two perfect
+matchings of $\Z$, which is not mixing, in agreement with \cite[Proposition~8.17]{PS}.
+
+Section~\ref{sec:prelim} fixes notation and proves the three gluing lemmas we need. They are close to Lemmas~6.11,
+6.13 and~6.14 of \cite{PS}; we include proofs because the version of the pattern gluing used here takes the time
+parameter from the depth of a point in the two sets rather than from its distance to them. Section~\ref{sec:periods}
+proves Theorem~\ref{thm:periods}, Section~\ref{sec:odd} treats the odd vertex shift, and Section~\ref{sec:proof}
+completes the proof of Theorem~\ref{thm:main}.
+
+\section{Gluing in contractible subshifts}\label{sec:prelim}
+
+We write $|v|$ for the $\ell^1$ norm on $\Z^d$, $\dist(A,B)=\min\{|a-b|:a\in A,b\in B\}$, with $\dist(a,\emptyset)=\infty$,
+and $B_r=\{v:|v|\le r\}$. For $D\subseteq\Z^d$ let $D+B_r$ be its $r$-neighbourhood and $D^{\circ r}=\{a:a+B_r\subseteq
+D\}$ its $r$-interior. If $m\ge j$ then $(U+B_m)^{\circ j}\supseteq U+B_{m-j}$.
+
+The shift acts by $(\sigma^v x)_a=x_{a+v}$. A pattern is an element $p\in\Sigma^D$ for some $D\subseteq\Z^d$, its
+domain; it is globally valid in $X$ if $p=x|_D$ for some $x\in X$, and $X|_D$ is the set of these patterns. A pattern
+$p$ on $D$ is $\Lambda$-periodic, for a subgroup $\Lambda\le\Z^d$, if $D+\lambda=D$ and $p_{a+\lambda}=p_a$ for all
+$a\in D$, $\lambda\in\Lambda$; a configuration is $\Lambda$-periodic if it is $\Lambda$-periodic as a pattern on
+$\Z^d$. A block map is a continuous shift-commuting map between subshifts. For the rest of this section $X$ is a
+contractible $\Z^d$-subshift and $h\colon I\times X\times X\to X$ is a block map with $h(\bar0,x,y)=x$ and
+$h(\bar1,x,y)=y$. By the Curtis--Hedlund--Lyndon theorem there is $r\ge0$ such that $h(t,x,y)_a$ depends only on the
+restrictions of $t,x,y$ to $a+B_r$; we fix such an $r$ and call it the radius of $h$. In particular, if $t$ is constant
+equal to $0$ on $a+B_r$ then $h(t,x,y)_a=h(\bar0,x,y)_a=x_a$, and similarly with $1$ and $y$.
+
+\begin{lemma}\label{lem:si}
+Let $A,B\subseteq\Z^d$ with $\dist(A,B)\ge 2r+1$ and $x,y\in X$. There is $z\in X$ with $z|_A=x|_A$ and $z|_B=y|_B$.
+In particular $X$ is strongly irreducible.
+\end{lemma}
+
+\begin{proof}
+Let $t_a=0$ if $\dist(a,A)\le r$ and $t_a=1$ otherwise, and let $z=h(t,x,y)$. If $a\in A$ then $t$ vanishes on
+$a+B_r$, so $z_a=x_a$. If $a\in B$ and $b\in a+B_r$, then $\dist(b,A)\ge\dist(a,A)-r\ge r+1$, so $t$ equals $1$ on
+$a+B_r$ and $z_a=y_a$.
+\end{proof}
+
+\begin{lemma}\label{lem:pieces}
+Let $E=\bigcup_jE_j$ be a union of nonempty sets with $\dist(E_i,E_j)\ge 2r+1$ for $i\ne j$, and let $p\in\Sigma^E$ be
+a pattern such that $p|_{E_j}$ is globally valid in $X$ for every $j$. Then $p$ is globally valid in $X$.
+\end{lemma}
+
+\begin{proof}
+The family is countable; list it as $E_1,E_2,\dots$. Choose $z^1\in X$ extending $p|_{E_1}$ and, given $z^k$ extending
+$p$ on $E_1\cup\dots\cup E_k$, apply Lemma~\ref{lem:si} to $A=E_1\cup\dots\cup E_k$, $B=E_{k+1}$, $x=z^k$ and a point
+$y$ extending $p|_{E_{k+1}}$; the result $z^{k+1}$ extends $p$ on $E_1\cup\dots\cup E_{k+1}$. If the family is finite
+we are done; otherwise a limit point of $(z^k)$, which exists since $X$ is compact, extends $p$.
+\end{proof}
+
+For $A\subseteq\Z^d$ and $a\in\Z^d$ let $\delta_A(a)=\dist(a,\Z^d\setminus A)$, the depth of $a$ in $A$. It is
+$1$-Lipschitz in $a$, it vanishes off $A$, and $a\in A^{\circ m}$ if and only if $\delta_A(a)\ge m+1$.
+
+\begin{lemma}\label{lem:glue}
+Let $A,B\subseteq\Z^d$, $p\in X|_A$, $q\in X|_B$ and $S=A^{\circ3r}\cup B^{\circ3r}$. Define $t\in I$ by $t_a=0$ if
+$\delta_A(a)\ge\delta_B(a)$ and $t_a=1$ otherwise, choose $x,y\in X$ with $x|_A=p$, $y|_B=q$, and let
+$p\vee q=h(t,x,y)|_S$. Then $p\vee q$ does not depend on the choice of $x$ and $y$, it is globally valid in $X$, and if
+$A$, $B$, $p$ and $q$ are $\Lambda$-periodic for a subgroup $\Lambda$ then so is $p\vee q$.
+\end{lemma}
+
+\begin{proof}
+Let $a\in A^{\circ3r}$, so $\delta_A(a)\ge3r+1$ and $a+B_r\subseteq A$. If $t$ vanishes on $a+B_r$ then
+$h(t,x,y)_a=x_a=p_a$. Otherwise there is $b\in a+B_r$ with $t_b=1$, so $\delta_B(b)>\delta_A(b)\ge\delta_A(a)-r\ge
+2r+1$. Then $b+B_{2r}\subseteq B$, hence $a+B_r\subseteq B$. So $a+B_r\subseteq A\cap B$, and $h(t,x,y)_a$ is computed
+from $t$, $p$ and $q$ on $a+B_r$. Now let $a\in B^{\circ3r}$. If $t$ equals $1$ on $a+B_r$ then $h(t,x,y)_a=y_a=q_a$.
+Otherwise there is $b\in a+B_r$ with $t_b=0$, so $\delta_A(b)\ge\delta_B(b)\ge2r+1$, and as before $a+B_r\subseteq A\cap
+B$. In every case $h(t,x,y)_a$ is determined by $A$, $B$, $p$ and $q$. The pattern is the restriction of
+$h(t,x,y)\in X$, so it is globally valid.
+
+Suppose $A$, $B$, $p$, $q$ are $\Lambda$-periodic and $\lambda\in\Lambda$. Then $S$ is $\Lambda$-invariant, $t$ is
+$\Lambda$-periodic because it is defined from $A$ and $B$ by a translation-invariant rule, and $\sigma^\lambda x$,
+$\sigma^\lambda y$ are again extensions of $p$ and $q$. Since $h$ commutes with the shift,
+$(p\vee q)_{a+\lambda}=h(t,x,y)_{a+\lambda}=h(t,\sigma^\lambda x,\sigma^\lambda y)_a=(p\vee q)_a$ for $a\in S$, the last
+equality by the independence of the extensions.
+\end{proof}
+
+\section{Periods of contractible subshifts}\label{sec:periods}
+
+\begin{proof}[Proof of Theorem~\ref{thm:periods}]
+Let $h$ be a homotopy for $X$ with radius $r$, let $n=3^d$, $s=3rn$ and $L=2s+2r+1$, and take $N\ge N_0=2L$. Put
+$\Lambda=(N\Z)^d$ and fix a point $w\in X$.
+
+Write $N=mL+\rho$ with $m\ge2$ and $0\le\rho<L$, and cut $\Z$ into consecutive intervals $J_k$, $k\in\Z$, where $J_k$
+has length $L+\rho$ when $m$ divides $k$ and length $L$ otherwise, positioned so that $J_{k+m}=J_k+N$. All lengths lie
+in $[L,2L)$. Choose colours $c(k)\in\{0,1,2\}$ depending only on $k$ modulo $m$ with $c(k)\ne c(k+1)$ for all $k$:
+alternate $0$ and $1$ if $m$ is even, and use $0,1,\dots,0,1,2$ on one period if $m$ is odd. If $k\ne k'$ and
+$c(k)=c(k')$ then $|k-k'|\ge2$, so a whole interval lies between $J_k$ and $J_{k'}$ and $|a-a'|\ge L+1$ for $a\in J_k$,
+$a'\in J_{k'}$.
+
+The boxes $Q=J_{k_1}\times\dots\times J_{k_d}$ tile $\Z^d$; give $Q$ the colour $(c(k_1),\dots,c(k_d))\in\{0,1,2\}^d$,
+and let $v_Q$ be its corner of least coordinates. Translation by an element of $\Lambda$ permutes the boxes, preserves
+colours, and moves corners accordingly. Two distinct boxes of the same colour differ in some coordinate $i$ with
+$k_i\ne k_i'$ and $c(k_i)=c(k_i')$, so they are at distance at least $L+1$, and their $s$-neighbourhoods are at
+distance at least $L+1-2s=2r+2$.
+
+For a colour $\gamma$ let $C_\gamma$ be the union of the boxes of colour $\gamma$ and $E_\gamma=C_\gamma+B_s$. Define a
+pattern $p^\gamma$ on $E_\gamma$ by $p^\gamma_a=w_{a-v_Q}$ for $a\in Q+B_s$, $Q$ of colour $\gamma$; this is well
+defined because these neighbourhoods are disjoint. On each $Q+B_s$ it is the restriction of $\sigma^{-v_Q}w\in X$, so
+$p^\gamma$ is globally valid by Lemma~\ref{lem:pieces}, and it is $\Lambda$-periodic because $v_{Q+\lambda}=v_Q+\lambda$.
+
+List the colours as $\gamma_1,\dots,\gamma_n$, let $y^1=p^{\gamma_1}$ and $y^k=y^{k-1}\vee p^{\gamma_k}$ for $2\le k\le n$,
+with $\vee$ as in Lemma~\ref{lem:glue}. Each $y^k$ is globally valid and $\Lambda$-periodic. Let $S_k$ be its domain;
+we claim $S_k\supseteq(C_{\gamma_1}\cup\dots\cup C_{\gamma_k})+B_{s-3r(k-1)}$. This holds for $k=1$, and if it holds
+for $k-1$ then
+\[
+S_k=S_{k-1}^{\circ3r}\cup E_{\gamma_k}^{\circ3r}\supseteq(C_{\gamma_1}\cup\dots\cup C_{\gamma_{k-1}})+B_{s-3r(k-1)}\
+\cup\ C_{\gamma_k}+B_{s-3r}.
+\]
+Since $s-3r(n-1)\ge0$, the domain of $y^n$ contains $\bigcup_\gamma C_\gamma=\Z^d$. So $y^n$ is a point of $X$, and it is
+$\Lambda$-periodic.
+\end{proof}
+
+\begin{remark}\label{rem:periods}
+The proof gives $N_0=2(6r\cdot3^d+2r+1)$ in terms of the radius $r$ of a homotopy. The three colours per coordinate
+are needed only when $m$ is odd; boxes of one colour must be separated in some coordinate by a box of another colour.
+\end{remark}
+
+\section{The odd vertex shift}\label{sec:odd}
+
+Let $U_d=\{\pm e_1,\dots,\pm e_d\}$. For $x\in\Od$ let $F(x)$ be the set of edges $\{a,a+u\}$ of the lattice with
+$u\in x_a$; by the defining condition this does not depend on which endpoint is used, and the degree of $a$ in $F(x)$
+is $|x_a|$, which is odd. Conversely every set of lattice edges in which all degrees are odd is $F(x)$ for exactly one
+$x\in\Od$.
+
+\begin{lemma}\label{lem:parity}
+If $\Lambda\le\Z^d$ is a subgroup of finite odd index, no point of $\Od$ is $\Lambda$-periodic.
+\end{lemma}
+
+\begin{proof}
+Let $x\in\Od$ be $\Lambda$-periodic and let $R$ be a set of representatives of $\Z^d/\Lambda$. The number of pairs
+$(a,u)$ with $a\in R$ and $u\in x_a$ is $\sum_{a\in R}|x_a|$, a sum of $[\Z^d:\Lambda]$ odd numbers, hence odd. On the
+other hand, send $(a,u)$ to $(a',-u)$, where $a'\in R$ is the representative of $a+u$. This is again such a pair,
+because $-u\in x_{a+u}=x_{a'}$, and applying the map twice returns $(a,u)$. It has no fixed points since $u\ne-u$, so
+the number of pairs is even.
+\end{proof}
+
+For a set $F$ of edges and a vertex $v$ write $\deg_F(v)$ for the degree of $v$ in $F$. Given a graph $\Gamma$ and a set
+$T$ of its vertices, a $T$-join is a set $J$ of edges of $\Gamma$ such that $\deg_J(v)$ is odd for $v\in T$ and even for
+the other vertices.
+
+\begin{lemma}\label{lem:tjoin}
+Let $\Gamma$ be a locally finite graph and $T$ a set of its vertices such that every finite connected component of
+$\Gamma$ contains an even number of vertices of $T$. Then $\Gamma$ has a $T$-join.
+\end{lemma}
+
+\begin{proof}
+It suffices to treat each component $W$ separately. If $W$ is finite, pair up the vertices of $T\cap W$, join each pair
+by a path in $W$, and take the sum modulo $2$ of the edge sets of these paths. If $W$ is infinite, it contains a ray by
+K\"onig's lemma, and in fact a ray from every vertex. For a finite set $T'\subseteq W$ a $T'$-join exists: pair up the
+vertices of $T'$ as before and, if one is left over, add a ray starting at it. Enumerate the vertices of $W$ as
+$v_1,v_2,\dots$ and let $J_k$ be a $(T\cap\{v_1,\dots,v_k\})$-join in $W$. The parity of $\deg_{J_k}(v_i)$ is correct
+for $i\le k$. A limit point $J$ of $(J_k)$ in the compact space $\{0,1\}^{E(W)}$ has the correct parity at every
+vertex, since each degree depends on finitely many edges.
+\end{proof}
+
+We use a lemma of Tim\'ar \cite[Lemma~2]{Ti}. Let $\Z^d_+$ be the graph on
+$\Z^d$ in which $a$ and $b$ are adjacent when $|a-b|=1$, or when $a-b=\pm e_i\pm e_j$ with $i\ne j$; adjacent vertices
+of $\Z^d_+$ are at $\ell^1$ distance at most $2$. The cycle space of the lattice $\Z^d$ is generated by the boundaries
+of unit squares, and these cycles are chordal in $\Z^d_+$. In this situation Tim\'ar's lemma reads as follows. Let $W$ be a
+connected set of vertices of $\Z^d$, and let $\xi$ be a vertex outside $W$ or the end of $\Z^d$. Consider the vertices
+that are adjacent to $W$ and are joined to $\xi$ by a path of $\Z^d$ avoiding $W$. This set is connected in $\Z^d_+$.
+
+\begin{proposition}\label{prop:si}
+Let $d\ge2$. If $A,B\subseteq\Z^d$ satisfy $\dist(A,B)\ge3$ and $x,y\in\Od$, there is $z\in\Od$ with $z|_A=x|_A$ and
+$z|_B=y|_B$. In particular $\Od$ is strongly irreducible.
+\end{proposition}
+
+\begin{proof}
+Let $F_A$ be the set of edges of $F(x)$ with an endpoint in $A$, and $F_B$ the set of edges of $F(y)$ with an endpoint
+in $B$. No vertex is adjacent to both $A$ and $B$, and no edge joins $A$ to $B$, since $\dist(A,B)\ge3$. Let
+$D=\Z^d\setminus(A\cup B)$, let $\Gamma$ be the subgraph of the lattice induced on $D$, and for $v\in D$ let $f(v)$ be
+the number of edges of $F_A\cup F_B$ at $v$. Let $T=\{v\in D:f(v)\ \text{even}\}$. If $J$ is a $T$-join in $\Gamma$,
+then $F_A\cup F_B\cup J$ has odd degree at every vertex: at a vertex of $A$ its edges are exactly those of $F(x)$, at a
+vertex of $B$ those of $F(y)$, and at $v\in D$ the degree is $f(v)+\deg_J(v)$. The corresponding point $z$ satisfies
+$z|_A=x|_A$ and $z|_B=y|_B$. By Lemma~\ref{lem:tjoin} it remains to show that $|T\cap W|$ is even for every finite
+component $W$ of $\Gamma$.
+
+A neighbour of $W$ outside $W$ is not in $D$, since $W$ is a component of $\Gamma$; so it lies in $A\cup B$. Since
+$d\ge2$, the complement of the finite set $W$ has exactly one infinite component $U$; let $H_1,\dots,H_k$ be its finite
+components. Let $\partial_U$ be the set of neighbours of $W$ in $U$, and $\partial_j$ the set of neighbours of $W$ in
+$H_j$. By Tim\'ar's lemma, applied with $\xi$ the end of $\Z^d$ and with $\xi$ a vertex of $H_j$, each of these sets
+is connected in $\Z^d_+$. It is contained in $A\cup B$, and a step in $\Z^d_+$ has length at most $2<\dist(A,B)$, so
+each of them lies entirely in $A$ or entirely in $B$. For each set we let $w$ be $x$ in the first case and $y$ in the
+second; then the edges of $F_A\cup F_B$ joining $W$ to that set are exactly the edges of $F(w)$ joining $W$ to it.
+
+Every edge leaving $H_j$ ends in $W$, and so does every edge joining $U$ to $W\cup H_1\cup\dots\cup H_k$. Counting
+degrees in $F(w)$, where all degrees are odd, the number of edges of $F(w)$ leaving a finite set $Y$ is congruent to
+$|Y|$ modulo $2$. With $Y=H_j$ and $w$ the configuration chosen for $\partial_j$, the number of edges of $F_A\cup F_B$
+between $W$ and $H_j$ is congruent to $|H_j|$. With $Y=W\cup H_1\cup\dots\cup H_k$ and $w$ the configuration chosen for
+$\partial_U$, the number of edges of $F_A\cup F_B$ between $W$ and $U$ is congruent to $|W|+\sum_j|H_j|$. Every edge
+of $F_A\cup F_B$ at a vertex of $W$ goes to $U$ or to some $H_j$, so
+\[
+\sum_{v\in W}f(v)\equiv|W|+2\sum_j|H_j|\equiv|W|\pmod 2,
+\]
+and $|T\cap W|\equiv\sum_{v\in W}(1+f(v))\equiv0\pmod2$.
+\end{proof}
+
+\begin{remark}\label{rem:onedim}
+For $d=1$ the complement of a finite interval has two infinite components and the argument fails; indeed $\mathcal O_1$
+consists of the two perfect matchings of $\Z$ and is not mixing. The proof does not use that $A$ and $B$ are finite.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+The shift $\Od$ is a nearest-neighbour SFT and it is strongly irreducible by Proposition~\ref{prop:si}. Suppose
+$\varphi\colon X\to\Od$ is a factor map from a contractible $\Z^d$-subshift $X$. Since $\Od$ is nonempty, so is $X$.
+By Theorem~\ref{thm:periods} there is an odd $N$ and a point $x\in X$ fixed by $(N\Z)^d$. Since $\varphi$ commutes with
+the shift, $\varphi(x)$ is fixed by $(N\Z)^d$, a subgroup of odd index $N^d$, which contradicts
+Lemma~\ref{lem:parity}. \qed
+
+\medskip
+The argument proves more than Theorem~\ref{thm:main} asks for. A subshift $Y$ on $\Z^d$ with no point fixed by
+$(N\Z)^d$ for infinitely many $N$ is not a factor of any contractible subshift, whether or not the cover is of finite
+type. The odd vertex shift does have periodic points: the perfect matching in the introduction is fixed by $2\Z\times\Z^{d-1}$, and by Lemma~\ref{lem:parity} every period lattice of a point of $\Od$ has even index. It has no fixed
+point, since a fixed point $x$ would need $u\in x_a\iff-u\in x_a$ and so $|x_a|$ even.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Other groups.} Question~8.18 of \cite{PS} asks about all finitely generated infinite groups. On a Cayley
+graph of a group $G$ with a symmetric generating set without involutions the odd vertex shift is defined in the same
+way, and Lemma~\ref{lem:parity} goes through for normal subgroups of odd index. The proof stops in two places. The
+periodic point of Theorem~\ref{thm:periods} needs a periodic colouring with bounded monochromatic components whose
+stabiliser contains sparse subgroups of odd index; on $\Z^d$ boxes provide it, and in general one needs the periodic
+asymptotic dimension of \cite{PS} together with control of the index. For strongly contractible subshifts on
+countable abelian groups \cite[Proposition~4.8]{Me} gives a point fixed by every subgroup avoiding a finite set
+$F\subseteq G\setminus\{0\}$, but a subgroup of odd index may be forced to meet $F$: in $\Z\times\Z/2\Z$ every
+subgroup of odd index contains the element of order two. Strong irreducibility uses that the group has one
+end and that the cycle space of the Cayley graph is generated by short cycles. The first fails for a free group, where
+the complement of a finite set has several infinite components and the parity count in the proof of
+Proposition~\ref{prop:si} is no longer forced.
+
+\item \emph{Is the period lattice the only obstruction?} Let $Y$ be a strongly irreducible SFT on $\Z^d$ with a point
+fixed by $(N\Z)^d$ for every large $N$. Is $Y$ a factor of a contractible SFT? The covers we know how to construct come
+from the finite extension property \cite{BMP,PS}, and the proof of Theorem~\ref{thm:main} gives no way to build a
+contractible cover.
+
+\item \emph{Fixed points.} Is there a strongly irreducible SFT on $\Z^d$, $d\ge2$, with a fixed point that is not a
+factor of a contractible SFT? The obstruction used here is the absence of points with certain periods, and a fixed
+point has every period, so a different invariant would be needed.
+
+\item \emph{Covers of finite type.} Is every SFT that is a factor of a contractible subshift also a factor of a
+contractible SFT? Our obstruction does not see whether the cover is of finite type, so it cannot distinguish the two
+classes.
+
+\item \emph{The size of $N_0$.} The bound $N_0=2(6r\cdot3^d+2r+1)$ comes from gluing $3^d$ colour classes, each
+gluing costing $3r$. Does every contractible $\Z^d$-subshift with a homotopy of radius $r$ have a point fixed by
+$(N\Z)^d$ for every $N\ge Cr$, with $C$ independent of $d$? A proof along the lines above would need periodic colourings
+with about $d+1$ colours and explicit odd periods, as in the colourings behind the asymptotic dimension of $\Z^d$.
+In one direction the bound is linear: for a strongly contractible subshift with a strong contraction homotopy of coding
+window $W$ and a surjective homomorphism $\theta\colon\Z^d\to\Z$, Meyerovitch obtains a point fixed by the single vector $v$ whenever
+$\theta(v)>4\max|\theta(W)|$ \cite[Lemma~4.6]{Me}.
+\end{enumerate}
+
+\section*{Code and data availability}
+No computation is needed for the proofs. The script \texttt{check\_odd\_vertex.py} uses Python~3 and its standard
+library. It checks Lemma~\ref{lem:parity} on tori $(\Z/N\Z)^d$ for small $N$ and $d=2,3$ by linear algebra over the
+field with two elements, the box colouring in the proof of Theorem~\ref{thm:periods} for small parameters, and the
+parity count in the proof of Proposition~\ref{prop:si} on random finite configurations. Its output is
+\texttt{CHECK.log}. Both are distributed with the source files. The work used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{99}
+
+\bibitem{BMP}
+R.~Brice\~no, K.~McGoff and R.~Pavlov, \emph{Factoring onto $\mathbb Z^d$ subshifts with the finite extension
+property}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{146} (2018), 5129--5140.
+
+\bibitem{Ho}
+M.~Hochman, \emph{Irreducibility and periodicity in $\mathbb Z^2$ symbolic systems}, Discrete Analysis 2025:17.
+\url{https://arxiv.org/abs/2401.02273}
+
+\bibitem{Li1}
+S.~J.~Lightwood, \emph{Morphisms from non-periodic $\mathbb Z^2$-subshifts. I. Constructing embeddings from
+homomorphisms}, Ergodic Theory Dynam.\ Systems \textbf{23} (2003), 587--609.
+
+\bibitem{Li2}
+S.~J.~Lightwood, \emph{Morphisms from non-periodic $\mathbb Z^2$ subshifts. II. Constructing homomorphisms to
+square-filling mixing shifts of finite type}, Ergodic Theory Dynam.\ Systems \textbf{24} (2004), 1227--1260.
+
+\bibitem{Ma}
+M.~J.~Martins, \emph{Integrability of the odd eight-vertex model with symmetric weights}, J.\ Phys.\ A \textbf{51}
+(2018), 225002. \url{https://doi.org/10.1088/1751-8121/aab9cc}; arXiv:1711.03131.
+
+\bibitem{Me}
+T.~Meyerovitch, \emph{An embedding theorem for multidimensional subshifts}, Ergodic Theory Dynam.\ Systems \textbf{45}
+(2025), 1870--1914. \url{https://doi.org/10.1017/etds.2024.117}
+
+\bibitem{PS}
+L.~Poirier and V.~Salo, \emph{Contractible subshifts}, preprint, arXiv:2401.16774v3, 2026.
+\url{https://arxiv.org/abs/2401.16774}
+
+\bibitem{Ti}
+\'A.~Tim\'ar, \emph{Boundary-connectivity via graph theory}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{141} (2013),
+475--480. Lemma numbers as in arXiv:0711.1713. \url{https://arxiv.org/abs/0711.1713}
+
+\bibitem{LM}
+D.~Lind and B.~Marcus, \emph{An introduction to symbolic dynamics and coding}, second edition, Cambridge University
+Press, 2021.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{WK}
+F.~Y.~Wu and H.~Kunz, \emph{The odd eight-vertex model}, J.\ Statist.\ Phys.\ \textbf{116} (2004), 67--78.
+\url{https://doi.org/10.1023/B:JOSS.0000037206.47155.58}; arXiv:cond-mat/0303303.
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which Question~8.18 of \cite{PS} was taken. Four AI sessions worked on it, two OpenAI
+Codex sessions (model gpt-6.2-sol) and two Claude Opus 5.5 (Anthropic) sessions. The first Codex session, run at high
+reasoning effort, proposed the odd vertex shift and gave a first proof for $d=2$: strong irreducibility by writing each
+point as an alternating configuration plus local plaquette differences, and periodic points of a contractible subshift
+from four families of separated patches. Its literature notes located the papers of Wu and Kunz, Martins and
+Meyerovitch cited here. The second Codex session refereed that proof and gave an independent proof of the period
+statement by successive cuts. One Claude session wrote the present proof, which covers all $d\ge 2$ and obtains strong
+irreducibility from $T$-joins and Tim\'ar's lemma, together with the text, the script \texttt{check\_odd\_vertex.py}
+and the open problems; the other Claude session checked that proof step by step and checked the citations against the
+sources. No proof assistant was used. The shift is the support of the odd eight-vertex model of Wu and Kunz
+\cite{WK}, whose parity obstruction Martins notes \cite{Ma}. Contractibility and the question are due to Poirier and
+Salo \cite{PS}. For shifts of finite type the period statement also follows from Meyerovitch's
+\cite[Proposition~4.8]{Me}. The boundary lemma is Tim\'ar's \cite{Ti}. The new parts are the strong irreducibility of
+the odd vertex shift for all $d\ge 2$, Theorem~\ref{thm:periods} for contractible subshifts that need not be of finite
+type, and their combination in Theorem~\ref{thm:main}. The human author directed and authorized the final release of
+this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole
+scholarly responsibility.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\end{document}
