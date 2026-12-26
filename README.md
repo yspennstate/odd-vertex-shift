@@ -12,7 +12,7 @@ Poirier and Salo call a subshift contractible if its two projections X×X → X 
 
 ## Files
 
-- `odd-vertex-shift.tex`, `odd-vertex-shift.pdf`: the paper.
+- `odd-vertex-shift.tex`, [`odd-vertex-shift.pdf`](odd-vertex-shift.pdf): the paper.
 - `check_odd_vertex.py`: checks of the parity lemma on small tori, of the box colouring used for the periodic points, and of the parity count behind strong irreducibility on random configurations (Python 3, standard library only).
 - `CHECK.log`: its output.
 
